@@ -1,0 +1,3 @@
+require("dotenv").config();
+const {Pool}=require("pg");const fs=require("fs");const path=require("path");
+(async()=>{if(!process.env.DATABASE_URL)throw new Error("DATABASE_URL required");const pool=new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_SSL==="true"?{rejectUnauthorized:true}:undefined});try{const sql=fs.readFileSync(path.join(__dirname,"../migrations/001_init.sql"),"utf8");await pool.query(sql);console.log("Database migration complete.");}finally{await pool.end();}})().catch(e=>{console.error(e);process.exit(1);});
